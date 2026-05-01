@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правовая документация — IT Global</title>
+    <link rel="icon" href="https://i.ibb.co/LhrVYxXj/confidentiality.webp">
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #4a5568;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .doc-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .doc-header .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+
+        .doc-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .doc-header .meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .doc-header .meta span {
+            display: inline-block;
+            margin: 0 12px;
+        }
+
+        .doc-header .meta a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .doc-header .meta a:hover {
+            text-decoration: underline;
+        }
+
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tabs button {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-tabs button:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .nav-tabs button.active {
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* SUB-NAV */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .sub-nav button {
+            padding: 8px 18px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+
+        .sub-nav button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sub-nav button.active-doc {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* CONTENT */
+        .content-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        .content-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        .content-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        .content-card p {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .content-card ul,
+        .content-card ol {
+            margin-bottom: 12px;
+            padding-left: 24px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .content-card li {
+            margin-bottom: 6px;
+        }
+
+        .content-card .highlight {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .content-card .highlight strong {
+            color: var(--accent);
+        }
+
+        .content-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+
+        .content-card table th,
+        .content-card table td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .content-card table th {
+            background: var(--accent-light);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .content-card table td {
+            color: var(--text-secondary);
+        }
+
+        .last-updated {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .doc-selector-info {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* FOOTER */
+        .doc-footer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .doc-footer p {
+            margin-bottom: 6px;
+        }
+
+        .doc-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .doc-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            .content-card {
+                padding: 20px 16px;
+            }
+            .doc-header {
+                padding: 24px 16px;
+            }
+            .content-card h2 {
+                font-size: 19px;
+            }
+            .content-card h3 {
+                font-size: 15px;
+            }
+            .nav-tabs button {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+            .sub-nav button {
+                font-size: 11px;
+                padding: 6px 14px;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --text: #f1f5f9;
+                --text-secondary: #cbd5e1;
+                --accent: #60a5fa;
+                --accent-light: #1e3a5f;
+                --border: #334155;
+                --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            }
+            .content-card .highlight {
+                background: #1e3a5f;
+                color: #f1f5f9;
+            }
+            .content-card table th {
+                background: #1e3a5f;
+            }
+            .nav-tabs button:hover {
+                background: #1e3a5f;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="doc-header">
+            <img src="https://i.ibb.co/LhrVYxXj/confidentiality.webp" alt="IT Global" class="logo">
+            <h1>Правовая документация</h1>
+            <div class="meta">
+                <span>Владелец: <strong>Новиков Василий Антонович</strong></span>
+                <span>|</span>
+                <span>Email: <a href="mailto:vasiliy.novikov389@gmail.com">vasiliy.novikov389@gmail.com</a></span>
+                <span>|</span>
+                <span>Тел: <a href="tel:+79950091935">+7 (995) 009-19-35</a></span>
+            </div>
+            <div class="meta" style="margin-top: 8px;">
+                <span>Global ID владельца: <strong>KXjJ96R1DUA7HQ92Hms6H3</strong></span>
+            </div>
+        </header>
+
+        <!-- NAVIGATION: сервисы -->
+        <nav class="nav-tabs" id="serviceNav">
+            <button class="active" data-service="iceberg">🧊 Айсберг</button>
+            <button data-service="globank">💳 GloBank</button>
+            <button data-service="globalid">🔐 Global ID</button>
+        </nav>
+
+        <!-- SUB-NAV: документы -->
+        <div class="sub-nav" id="docNav">
+            <button class="active-doc" data-doc="privacy">Политика конфиденциальности</button>
+            <button data-doc="terms">Пользовательское соглашение</button>
+            <button data-doc="consent">Согласие на обработку ПД</button>
+        </div>
+
+        <p class="doc-selector-info" id="currentSelection">🧊 Айсберг — Политика конфиденциальности</p>
+
+        <!-- КОНТЕНТ -->
+        <main id="contentArea" class="content-card"></main>
+
+        <!-- FOOTER -->
+        <footer class="doc-footer">
+            <p>© 2026 IT Global. Все права защищены.</p>
+            <p>Владелец и разработчик: Новиков Василий Антонович</p>
+            <p>Email для правовых запросов: <a href="mailto:vasiliy.novikov389@gmail.com">vasiliy.novikov389@gmail.com</a></p>
+            <p>Телефон поддержки: <a href="tel:+79950091935">+7 (995) 009-19-35</a></p>
+            <p>Global ID владельца: KXjJ96R1DUA7HQ92Hms6H3</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // --- ДАННЫЕ ДОКУМЕНТОВ ---
+
+            const currentDate = '01 мая 2026 года';
+            const ownerName = 'Новиков Василий Антонович';
+            const ownerEmail = 'vasiliy.novikov389@gmail.com';
+            const ownerPhone = '+7 (995) 009-19-35';
+            const ownerGlobalId = 'KXjJ96R1DUA7HQ92Hms6H3';
+
+            // КОНФИГУРАЦИЯ СЕРВИСОВ (актуальные ссылки)
+            const services = {
+                iceberg: {
+                    name: 'Айсберг',
+                    url: 'https://saryanich.github.io/Iceberg/',
+                    icon: '🧊',
+                    description: 'Защищённый мессенджер'
+                },
+                globank: {
+                    name: 'GloBank',
+                    url: 'https://saryanich.github.io/GloBank/',
+                    icon: '💳',
+                    description: 'Цифровой банк'
+                },
+                globalid: {
+                    name: 'Global ID',
+                    url: 'https://saryanich.github.io/Global-ID/',
+                    icon: '🔐',
+                    description: 'Единый идентификатор'
+                }
+            };
+
+            // Вспомогательная функция: общий заголовок для всех документов
+            function docIntro(serviceName, serviceUrl, docTitle) {
+                return `
+                    <p>Настоящий документ регулирует отношения между <strong>${ownerName}</strong> (далее — «Администрация», «Оператор», «Владелец») и любым физическим лицом (далее — «Пользователь»), использующим сервис <strong>${serviceName}</strong>, доступный по адресу <a href="${serviceUrl}" target="_blank" rel="noopener noreferrer">${serviceUrl}</a>.</p>
+                    <p>Документ составлен в соответствии с законодательством Российской Федерации, в том числе, но не ограничиваясь: Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», Федеральным законом от 27.07.2006 № 149-ФЗ «Об информации, информационных технологиях и о защите информации», Гражданским кодексом РФ, а также иными применимыми нормативными правовыми актами.</p>
+                    <p>Использование сервиса ${serviceName} означает безоговорочное принятие условий настоящего документа. Если Пользователь не согласен с условиями, он обязан немедленно прекратить использование сервиса.</p>
+                `;
+            }
+
+            // --- ШАБЛОНЫ ДОКУМЕНТОВ ---
+
+            function getPrivacyPolicy(service) {
+                const data = services[service];
+                let specific = '';
+                let dataList = '';
+
+                if (service === 'iceberg') {
+                    specific = `
+                        <h3>4. Специфика обработки данных в мессенджере Айсберг</h3>
+                        <p>4.1. Сервис Айсберг обеспечивает сквозное шифрование сообщений. Администрация не имеет доступа к содержимому сообщений Пользователей в расшифрованном виде.</p>
+                        <p>4.2. При использовании функции SEDA Pro 3 применяется дополнительное шифрование на основе числового кодирования символов русского алфавита. Ключи шифрования хранятся локально на устройстве Пользователя.</p>
+                        <p>4.3. Метаданные переписки (идентификаторы отправителя и получателя, временные метки) обрабатываются для обеспечения функционирования сервиса и хранятся в зашифрованном виде.</p>
+                        <p>4.4. Групповые чаты: состав участников группы доступен всем участникам группы.</p>
+                    `;
+                    dataList = `
+                        <li>Global ID Пользователя;</li>
+                        <li>Адрес электронной почты;</li>
+                        <li>Никнейм (псевдоним);</li>
+                        <li>История сообщений (в зашифрованном виде);</li>
+                        <li>Список контактов (Global ID контактов);</li>
+                        <li>IP-адрес и данные об устройстве (для 2FA);</li>
+                        <li>Статус активации SEDA Pro.</li>
+                    `;
+                } else if (service === 'globank') {
+                    specific = `
+                        <h3>4. Специфика обработки данных в сервисе GloBank</h3>
+                        <p>4.1. Для оформления займа Пользователь обязан предоставить достоверные персональные данные, включая ФИО, СНИЛС, номер телефона и номер банковской карты.</p>
+                        <p>4.2. Администрация оставляет за собой право проверять действительность предоставленного СНИЛС через доступные государственные реестры.</p>
+                        <p>4.3. Банковские реквизиты используются исключительно для перечисления суммы займа и идентификации возвратных платежей и не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+                        <p>4.4. Электронная подпись Пользователя, выполненная в интерфейсе сервиса, признаётся аналогом собственноручной подписи в соответствии с условиями Пользовательского соглашения.</p>
+                        <p>4.5. Договоры займа в электронной форме хранятся в личном кабинете Пользователя и доступны для скачивания в формате PDF.</p>
+                    `;
+                    dataList = `
+                        <li>Global ID Пользователя;</li>
+                        <li>Фамилия, имя, отчество;</li>
+                        <li>СНИЛС;</li>
+                        <li>Номер телефона;</li>
+                        <li>Адрес электронной почты;</li>
+                        <li>Номер банковской карты и название банка;</li>
+                        <li>Изображение электронной подписи;</li>
+                        <li>История займов и статусы договоров;</li>
+                        <li>IP-адрес и данные об устройстве.</li>
+                    `;
+                } else if (service === 'globalid') {
+                    specific = `
+                        <h3>4. Специфика обработки данных в сервисе Global ID</h3>
+                        <p>4.1. Global ID является единым идентификатором Пользователя в экосистеме IT Global и используется для аутентификации во всех связанных сервисах (Айсберг, GloBank и др.).</p>
+                        <p>4.2. Сервис предоставляет функцию двухфакторной аутентификации (2FA). Одноразовые коды генерируются на доверенном устройстве и передаются в зашифрованном виде.</p>
+                        <p>4.3. Информация об известных устройствах (IP-адрес, браузер, отпечаток устройства) хранится для обеспечения безопасности учётной записи.</p>
+                        <p>4.4. Функция экстренной блокировки позволяет мгновенно заблокировать все активные сессии. При активации блокировки все текущие сессии принудительно завершаются.</p>
+                    `;
+                    dataList = `
+                        <li>Global ID Пользователя;</li>
+                        <li>Адрес электронной почты (основной и дополнительный);</li>
+                        <li>Никнейм (псевдоним);</li>
+                        <li>ФИО (опционально);</li>
+                        <li>Дата рождения (опционально);</li>
+                        <li>Номер телефона (опционально);</li>
+                        <li>СНИЛС (опционально);</li>
+                        <li>Telegram (опционально);</li>
+                        <li>Банковские реквизиты (опционально);</li>
+                        <li>Адрес проживания (опционально);</li>
+                        <li>Список известных устройств (IP, браузер, отпечаток);</li>
+                        <li>История 2FA-кодов.</li>
+                    `;
+                }
+
+                return `
+                    <h2>Политика конфиденциальности — ${data.name}</h2>
+                    <p class="last-updated">Дата последнего обновления: ${currentDate}</p>
+
+                    ${docIntro(data.name, data.url, 'Политика конфиденциальности')}
+
+                    <div class="highlight">
+                        <strong>Важно:</strong> Администрация серьёзно относится к конфиденциальности Пользователей. Настоящая Политика описывает, какие данные собираются, как они используются и защищаются.
+                    </div>
+
+                    <h3>1. Термины и определения</h3>
+                    <p><strong>Персональные данные</strong> — любая информация, относящаяся к прямо или косвенно определённому или определяемому физическому лицу (субъекту персональных данных).</p>
+                    <p><strong>Обработка персональных данных</strong> — любое действие (операция) или совокупность действий (операций), совершаемых с персональными данными.</p>
+                    <p><strong>Оператор</strong> — ${ownerName}, самостоятельно организующий и осуществляющий обработку персональных данных.</p>
+                    <p><strong>Сервис</strong> — программное обеспечение ${data.name}, доступное по адресу <a href="${data.url}" target="_blank" rel="noopener noreferrer">${data.url}</a>.</p>
+
+                    <h3>2. Категории обрабатываемых данных</h3>
+                    <p>В рамках использования сервиса <strong>${data.name}</strong> Администрация может обрабатывать следующие категории данных:</p>
+                    <ul>
+                        ${dataList}
+                    </ul>
+                    <p>Пользователь гарантирует, что предоставленные им персональные данные являются достоверными и актуальными.</p>
+
+                    <h3>3. Цели обработки персональных данных</h3>
+                    <ol>
+                        <li>Идентификация Пользователя в сервисе и экосистеме IT Global;</li>
+                        <li>Предоставление доступа к функциональным возможностям сервиса;</li>
+                        <li>Обеспечение безопасности учётной записи, включая двухфакторную аутентификацию;</li>
+                        <li>Заключение, исполнение и сопровождение договоров (для GloBank);</li>
+                        <li>Связь с Пользователем, включая направление уведомлений, запросов и информации, касающейся использования сервиса;</li>
+                        <li>Улучшение качества работы сервиса, анализ пользовательской активности в обезличенной форме.</li>
+                    </ol>
+
+                    ${specific}
+
+                    <h3>5. Передача данных третьим лицам</h3>
+                    <p>5.1. Администрация не передаёт персональные данные Пользователей третьим лицам, за исключением случаев, прямо предусмотренных законодательством Российской Федерации.</p>
+                    <p>5.2. В случае получения официального запроса от уполномоченных государственных органов Администрация вправе предоставить запрашиваемую информацию в объёме и порядке, установленных законодательством.</p>
+
+                    <h3>6. Хранение и защита данных</h3>
+                    <p>6.1. Данные хранятся на серверах Firebase (Google Cloud Platform). Администрация принимает все разумные организационные и технические меры для защиты данных от несанкционированного доступа, изменения, раскрытия или уничтожения.</p>
+                    <p>6.2. Срок хранения данных ограничивается периодом использования сервиса Пользователем. При удалении учётной записи данные удаляются в течение 30 дней.</p>
+
+                    <h3>7. Права Пользователя</h3>
+                    <ul>
+                        <li>Право на доступ к своим персональным данным;</li>
+                        <li>Право требовать уточнения, блокирования или уничтожения неполных, устаревших, неточных данных;</li>
+                        <li>Право отозвать согласие на обработку персональных данных;</li>
+                        <li>Право на удаление учётной записи и всех связанных данных.</li>
+                    </ul>
+                    <p>Для реализации прав необходимо направить запрос на email: <a href="mailto:${ownerEmail}">${ownerEmail}</a>.</p>
+
+                    <h3>8. Заключительные положения</h3>
+                    <p>8.1. Администрация оставляет за собой право вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента её публикации.</p>
+                    <p>8.2. Продолжение использования сервиса после внесения изменений означает согласие Пользователя с новой редакцией Политики.</p>
+                    <p>8.3. Все вопросы, не урегулированные настоящей Политикой, регулируются законодательством РФ.</p>
+
+                    <h3>9. Контактная информация</h3>
+                    <p>Оператор персональных данных: <strong>${ownerName}</strong></p>
+                    <p>Email для правовых запросов: <a href="mailto:${ownerEmail}">${ownerEmail}</a></p>
+                    <p>Телефон: <a href="tel:${ownerPhone.replace(/\s/g, '')}">${ownerPhone}</a></p>
+                `;
+            }
+
+            function getTermsOfService(service) {
+                const data = services[service];
+                let specific = '';
+
+                if (service === 'iceberg') {
+                    specific = `
+                        <h3>4. Особые условия использования Айсберг</h3>
+                        <p>4.1. Айсберг является защищённым мессенджером. Пользователь обязуется не использовать сервис для распространения запрещённой законодательством РФ информации.</p>
+                        <p>4.2. SEDA Pro 3 — дополнительная функция шифрования. Активация SEDA Pro осуществляется путём ввода кода активации. Условия активации и стоимость (при наличии) определяются Администрацией.</p>
+                        <p>4.3. Пользователь несёт ответственность за сохранность своего Global ID и пароля. Все действия, совершённые после авторизации, считаются действиями Пользователя.</p>
+                        <p>4.4. Администрация оставляет за собой право блокировать учётную запись Пользователя в случае нарушения условий Соглашения.</p>
+                    `;
+                } else if (service === 'globank') {
+                    specific = `
+                        <h3>4. Особые условия использования GloBank</h3>
+                        <p>4.1. GloBank предоставляет функциональность оформления займов. Администрация не является банковской организацией. Заимодавцем выступает непосредственно <strong>${ownerName}</strong>.</p>
+                        <p>4.2. Договор займа заключается в электронной форме. Электронная подпись, выполненная Пользователем в интерфейсе сервиса, признаётся аналогом собственноручной подписи и имеет юридическую силу в соответствии с п. 2 ст. 160 ГК РФ.</p>
+                        <p>4.3. Условия займа (сумма, срок, процентная ставка, общая сумма возврата) указываются в договоре, формируемом автоматически. Процентная ставка по умолчанию составляет 15% в месяц.</p>
+                        <p>4.4. Пользователь обязуется своевременно возвращать заёмные средства. В случае просрочки начисляется неустойка в размере 0,5% от невозвращённой суммы за каждый день просрочки.</p>
+                        <p>4.5. Предоставление недостоверных данных (включая СНИЛС) является основанием для одностороннего отказа Администрации от исполнения договора.</p>
+                    `;
+                } else if (service === 'globalid') {
+                    specific = `
+                        <h3>4. Особые условия использования Global ID</h3>
+                        <p>4.1. Global ID является единым идентификатором в экосистеме IT Global. Один Global ID предоставляет доступ ко всем подключённым сервисам.</p>
+                        <p>4.2. Пользователь вправе самостоятельно добавлять и редактировать личные данные в профиле Global ID. Предоставление дополнительных данных является добровольным.</p>
+                        <p>4.3. Функция экстренной блокировки предназначена для мгновенной защиты учётной записи. При активации все сессии завершаются, для восстановления доступа требуется ввод пароля.</p>
+                        <p>4.4. Доверенное устройство — устройство, с которого отключена двухфакторная аутентификация. Только одно устройство может быть доверенным одновременно.</p>
+                        <p>4.5. Администрация не несёт ответственности за доступ третьих лиц к учётной записи Пользователя в случае компрометации его пароля или доверенного устройства.</p>
+                    `;
+                }
+
+                return `
+                    <h2>Пользовательское соглашение — ${data.name}</h2>
+                    <p class="last-updated">Дата последнего обновления: ${currentDate}</p>
+
+                    ${docIntro(data.name, data.url, 'Пользовательское соглашение')}
+
+                    <div class="highlight">
+                        <strong>Внимание:</strong> Использование сервиса означает полное и безоговорочное принятие условий настоящего Соглашения. Если Вы не согласны с условиями, немедленно прекратите использование сервиса.
+                    </div>
+
+                    <h3>1. Предмет соглашения</h3>
+                    <p>1.1. Администрация предоставляет Пользователю доступ к сервису <strong>${data.name}</strong> на условиях настоящего Соглашения.</p>
+                    <p>1.2. Сервис предоставляется «как есть» (as is). Администрация не гарантирует бесперебойную работу сервиса, но прилагает разумные усилия для обеспечения его доступности.</p>
+
+                    <h3>2. Регистрация и учётная запись</h3>
+                    <p>2.1. Доступ к сервису осуществляется через систему Global ID.</p>
+                    <p>2.2. Пользователь обязуется предоставить достоверную информацию при регистрации и поддерживать её в актуальном состоянии.</p>
+                    <p>2.3. Пользователь несёт ответственность за сохранность своих учётных данных (email, пароль, Global ID).</p>
+
+                    <h3>3. Права и обязанности сторон</h3>
+                    <p>3.1. Пользователь имеет право:</p>
+                    <ul>
+                        <li>Использовать функциональные возможности сервиса в соответствии с его назначением;</li>
+                        <li>Обращаться в службу поддержки по вопросам работы сервиса;</li>
+                        <li>В любой момент удалить свою учётную запись.</li>
+                    </ul>
+                    <p>3.2. Пользователь обязуется:</p>
+                    <ul>
+                        <li>Соблюдать законодательство РФ при использовании сервиса;</li>
+                        <li>Не предпринимать действий, направленных на нарушение работы сервиса;</li>
+                        <li>Не передавать свои учётные данные третьим лицам.</li>
+                    </ul>
+                    <p>3.3. Администрация имеет право:</p>
+                    <ul>
+                        <li>Вносить изменения в функциональность сервиса;</li>
+                        <li>Приостанавливать или прекращать доступ Пользователя к сервису в случае нарушения условий Соглашения;</li>
+                        <li>Изменять условия настоящего Соглашения с уведомлением Пользователей через сервис.</li>
+                    </ul>
+
+                    ${specific}
+
+                    <h3>5. Ограничение ответственности</h3>
+                    <p>5.1. Администрация не несёт ответственности за убытки, возникшие в результате использования или невозможности использования сервиса.</p>
+                    <p>5.2. Администрация не несёт ответственности за содержание сообщений и материалов, передаваемых Пользователями через сервис.</p>
+
+                    <h3>6. Заключительные положения</h3>
+                    <p>6.1. Настоящее Соглашение регулируется законодательством Российской Федерации.</p>
+                    <p>6.2. Все споры разрешаются путём переговоров. В случае недостижения согласия спор передаётся в суд по месту нахождения Администрации.</p>
+
+                    <h3>7. Контактная информация</h3>
+                    <p>Администрация: <strong>${ownerName}</strong></p>
+                    <p>Email: <a href="mailto:${ownerEmail}">${ownerEmail}</a></p>
+                    <p>Телефон: <a href="tel:${ownerPhone.replace(/\s/g, '')}">${ownerPhone}</a></p>
+                `;
+            }
+
+            function getDataConsent(service) {
+                const data = services[service];
+                let dataList = '';
+
+                if (service === 'iceberg') {
+                    dataList = `
+                        <li>Global ID;</li>
+                        <li>Адрес электронной почты;</li>
+                        <li>Никнейм (псевдоним);</li>
+                        <li>Содержимое сообщений (в зашифрованном виде);</li>
+                        <li>Список контактов (Global ID);</li>
+                        <li>IP-адрес и технические данные устройства;</li>
+                        <li>Статус подписки SEDA Pro.</li>
+                    `;
+                } else if (service === 'globank') {
+                    dataList = `
+                        <li>Фамилия, имя, отчество;</li>
+                        <li>СНИЛС;</li>
+                        <li>Номер телефона;</li>
+                        <li>Адрес электронной почты;</li>
+                        <li>Номер банковской карты;</li>
+                        <li>Название банка;</li>
+                        <li>Изображение электронной подписи;</li>
+                        <li>Данные о займах (суммы, сроки, статусы).</li>
+                    `;
+                } else if (service === 'globalid') {
+                    dataList = `
+                        <li>Global ID;</li>
+                        <li>Адрес электронной почты (основной и дополнительный);</li>
+                        <li>Никнейм;</li>
+                        <li>ФИО (при заполнении);</li>
+                        <li>Дата рождения (при заполнении);</li>
+                        <li>Номер телефона (при заполнении);</li>
+                        <li>СНИЛС (при заполнении);</li>
+                        <li>Банковские реквизиты (при заполнении);</li>
+                        <li>Адрес проживания (при заполнении);</li>
+                        <li>Технические данные устройств (IP, браузер, отпечаток).</li>
+                    `;
+                }
+
+                return `
+                    <h2>Согласие на обработку персональных данных — ${data.name}</h2>
+                    <p class="last-updated">Дата последнего обновления: ${currentDate}</p>
+
+                    <p>Я, субъект персональных данных, действуя свободно, своей волей и в своём интересе, в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», настоящим даю согласие <strong>${ownerName}</strong> (Global ID: ${ownerGlobalId}), зарегистрированному и действующему в соответствии с законодательством Российской Федерации (далее — «Оператор»), на обработку моих персональных данных в сервисе <strong>${data.name}</strong> (<a href="${data.url}" target="_blank" rel="noopener noreferrer">${data.url}</a>).</p>
+
+                    <div class="highlight">
+                        <strong>Согласие действует в следующих целях:</strong> идентификация в сервисе, предоставление доступа к функциям сервиса, обеспечение безопасности учётной записи, связь с Пользователем, исполнение договорных обязательств (для GloBank).
+                    </div>
+
+                    <h3>1. Перечень персональных данных, на обработку которых даётся согласие</h3>
+                    <ul>
+                        ${dataList}
+                    </ul>
+
+                    <h3>2. Перечень действий с персональными данными</h3>
+                    <p>Настоящее согласие даётся на совершение следующих действий (операций) с персональными данными:</p>
+                    <ul>
+                        <li>Сбор;</li>
+                        <li>Запись;</li>
+                        <li>Систематизация;</li>
+                        <li>Накопление;</li>
+                        <li>Хранение;</li>
+                        <li>Уточнение (обновление, изменение);</li>
+                        <li>Извлечение;</li>
+                        <li>Использование;</li>
+                        <li>Передача (предоставление доступа) в случаях, предусмотренных законодательством РФ;</li>
+                        <li>Блокирование;</li>
+                        <li>Удаление;</li>
+                        <li>Уничтожение.</li>
+                    </ul>
+                    <p>Обработка осуществляется как с использованием средств автоматизации, так и без их использования.</p>
+
+                    <h3>3. Срок действия согласия</h3>
+                    <p>3.1. Настоящее согласие действует с момента принятия условий при регистрации в сервисе и до момента его отзыва Пользователем.</p>
+                    <p>3.2. Согласие может быть отозвано путём направления письменного заявления на адрес электронной почты Оператора: <a href="mailto:${ownerEmail}">${ownerEmail}</a>.</p>
+                    <p>3.3. В случае отзыва согласия Оператор прекращает обработку персональных данных и уничтожает их в течение 30 (тридцати) календарных дней, если иное не предусмотрено законодательством РФ.</p>
+                    <p>3.4. Отзыв согласия влечёт невозможность дальнейшего использования сервиса <strong>${data.name}</strong>.</p>
+
+                    <h3>4. Подтверждение</h3>
+                    <p>Регистрируясь и/или авторизуясь в сервисе <strong>${data.name}</strong>, Пользователь подтверждает, что:</p>
+                    <ul>
+                        <li>Ознакомился с условиями настоящего Согласия;</li>
+                        <li>Понимает объём и цели обработки своих персональных данных;</li>
+                        <li>Предоставляет достоверные данные о себе;</li>
+                        <li>Осознаёт право отозвать согласие в любой момент.</li>
+                    </ul>
+
+                    <h3>5. Реквизиты Оператора</h3>
+                    <table>
+                        <tr><th>Параметр</th><th>Значение</th></tr>
+                        <tr><td>ФИО Оператора</td><td>${ownerName}</td></tr>
+                        <tr><td>Global ID</td><td>${ownerGlobalId}</td></tr>
+                        <tr><td>Email</td><td>${ownerEmail}</td></tr>
+                        <tr><td>Телефон</td><td>${ownerPhone}</td></tr>
+                        <tr><td>Сервис</td><td>${data.name} (<a href="${data.url}" target="_blank" rel="noopener noreferrer">${data.url}</a>)</td></tr>
+                    </table>
+                `;
+            }
+
+            const documents = {
+                privacy: { name: 'Политика конфиденциальности', generator: getPrivacyPolicy },
+                terms: { name: 'Пользовательское соглашение', generator: getTermsOfService },
+                consent: { name: 'Согласие на обработку ПД', generator: getDataConsent }
+            };
+
+            // --- СОСТОЯНИЕ ---
+            let currentService = 'iceberg';
+            let currentDoc = 'privacy';
+
+            // --- DOM ЭЛЕМЕНТЫ ---
+            const serviceNav = document.getElementById('serviceNav');
+            const docNav = document.getElementById('docNav');
+            const contentArea = document.getElementById('contentArea');
+            const currentSelection = document.getElementById('currentSelection');
+
+            // --- ФУНКЦИИ ---
+            function updateContent() {
+                const service = services[currentService];
+                const doc = documents[currentDoc];
+                contentArea.innerHTML = doc.generator(currentService);
+                currentSelection.textContent = `${service.icon} ${service.name} — ${doc.name}`;
+            }
+
+            function setActiveService(btn) {
+                serviceNav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentService = btn.dataset.service;
+                updateContent();
+            }
+
+            function setActiveDoc(btn) {
+                docNav.querySelectorAll('button').forEach(b => b.classList.remove('active-doc'));
+                btn.classList.add('active-doc');
+                currentDoc = btn.dataset.doc;
+                updateContent();
+            }
+
+            // --- СОБЫТИЯ ---
+            serviceNav.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON' && e.target.dataset.service) {
+                    setActiveService(e.target);
+                }
+            });
+
+            docNav.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON' && e.target.dataset.doc) {
+                    setActiveDoc(e.target);
+                }
+            });
+
+            // --- ИНИЦИАЛИЗАЦИЯ ---
+            updateContent();
+
+            // Поддержка навигации через URL hash
+            function parseHash() {
+                const hash = window.location.hash.replace('#', '');
+                const parts = hash.split('-');
+                if (parts.length === 2 && services[parts[0]] && documents[parts[1]]) {
+                    currentService = parts[0];
+                    currentDoc = parts[1];
+                    serviceNav.querySelectorAll('button').forEach(b => {
+                        b.classList.toggle('active', b.dataset.service === currentService);
+                    });
+                    docNav.querySelectorAll('button').forEach(b => {
+                        b.classList.toggle('active-doc', b.dataset.doc === currentDoc);
+                    });
+                    updateContent();
+                }
+            }
+
+            window.addEventListener('hashchange', parseHash);
+            parseHash();
+
+            const originalUpdateContent = updateContent;
+            updateContent = function() {
+                originalUpdateContent();
+                window.location.hash = `${currentService}-${currentDoc}`;
+            };
+
+        })();
+    </script>
+</body>
+</html>
